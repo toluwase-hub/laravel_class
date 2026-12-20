@@ -33,7 +33,7 @@ class AuthController extends Controller
                 $imagepath = $request->file('image')->store('/users', 'public');
             }
 
-            $user = user::create([
+            $user = User::create([
                 'surname' => $validateUserData['surname'],
                 'firstname' => $validateUserData['firstname'],
                 'email' => $validateUserData['email'],

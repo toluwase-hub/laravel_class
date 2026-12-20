@@ -51,7 +51,13 @@ class ProductController extends Controller
             );
 
             foreach ($validateData['size'] as $size) {
-                $sizes = Size::create(['size' => $size['size'], 'in_stock' => $size['in_stock'], 'product_id' => $product->id]);
+                $sizes = Size::create(
+                    [
+                        'size' => $size['size'],
+                        'in_stock' => $size['in_stock'],
+                        'product_id' => $product->id
+                    ]
+                );
             };
 
 
@@ -172,7 +178,7 @@ class ProductController extends Controller
      * Search the specified size in storage.
      */
     public function searchProduct(Request $request)
-    {  
+    {
         try {
             $searchInput = $request->input('searchInput');
             $product = Product::where('name', 'LIKE', "%{$searchInput}%")->with('size')->paginate(5);
@@ -204,7 +210,7 @@ class ProductController extends Controller
     public function filterProduct(string $category)
     {
         try {
-             $product = Product::where('category', "{$category}")->with('size')->paginate(5);
+            $product = Product::where('category', "{$category}")->with('size')->paginate(5);
             if (!$product) {
                 return response()->json([
                     'message' => 'No category found',
